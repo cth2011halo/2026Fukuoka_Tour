@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>福岡・大分 10 天自駕｜行車指引（Gemini 版）</title>
+<style>
+:root{--bg:#f4f6f5;--paper:#ffffff;--ink:#22302c;--muted:#66736f;--line:#dbe3df;--accent:#1f6f5c;--soft:#e4f1ed;--ok:#2f7d57;--est:#a36b17;--doc:#456d9d;--warn:#fbf1e3;--warnline:#e7b66b;--road:#2a5d9f;--park:#7a4fa3}
+@media (prefers-color-scheme:dark){:root{--bg:#141b19;--paper:#1c2523;--ink:#e3ebe8;--muted:#9aaaa5;--line:#2f3c39;--accent:#7cc4b5;--soft:#223532;--ok:#7fcba2;--est:#d4a957;--doc:#86a8d6;--warn:#34291c;--warnline:#8a6a3a;--road:#86a8d6;--park:#c3a3e3}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 -apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
+h1{font-size:1.6rem;margin:0 0 4px}
+h2{font-size:1.25rem;margin:2px 0 8px}
+h3{font-size:1.02rem;margin:0}
+.sub{color:var(--muted);margin:0 0 12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pill{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 12px;font-size:.88rem}
+.m-v{color:var(--ok);font-weight:700}.m-e{color:var(--est);font-weight:700}.m-d{color:var(--doc);font-weight:700}
+.box,.day{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:6px 12px;font:inherit;cursor:pointer;text-align:center;line-height:1.2}
+.tab small{display:block;color:var(--muted);font-size:.75rem}
+.tab.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.view{display:none}.view.on{display:block}
+.eyebrow{color:var(--muted);font-size:.85rem;margin:0}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 10px;color:var(--muted);font-size:.9rem}
+.facts b{color:var(--ink)}
+.risk{background:var(--warn);border-left:4px solid var(--warnline);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:.92rem}
+.risk b{color:#b5482f}
+.leg{border:1px solid var(--line);border-radius:10px;margin:14px 0;overflow:hidden}
+.leghead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--soft);padding:10px 12px}
+.leghead .no{background:var(--accent);color:#fff;border-radius:999px;min-width:1.7em;height:1.7em;display:inline-grid;place-items:center;font-size:.85rem}
+.leghead .meta{margin-left:auto;color:var(--muted);font-size:.85rem}
+.btns{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 0}
+.btn{display:inline-block;border:1px solid var(--accent);border-radius:8px;padding:2px 10px;font-size:.85rem;text-decoration:none}
+.btn.p{border-color:var(--park);color:var(--park)}
+dl.rows{margin:0;padding:6px 12px 12px;display:grid;grid-template-columns:7.5em 1fr;gap:0 12px}
+dl.rows dt{padding:7px 0;border-top:1px dashed var(--line);font-weight:600;font-size:.9rem}
+dl.rows dd{margin:0;padding:7px 0;border-top:1px dashed var(--line);font-size:.92rem}
+dt.road{color:var(--road)}dt.sign{color:var(--accent)}dt.rest{color:var(--ok)}dt.haz{color:#b5482f}dt.park{color:var(--park)}
+dd.haz{background:var(--warn);border-radius:6px;padding-left:8px;padding-right:8px}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.chip{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:0 8px;font-size:.85rem}
+.arr{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);background:var(--bg)}
+.tw{overflow-x:auto}
+ul.l li{margin:4px 0}
+footer{color:var(--muted);font-size:.8rem;margin-top:24px}
+@media (max-width:640px){dl.rows{grid-template-columns:1fr}dl.rows dt{border-top:1px dashed var(--line);padding-bottom:0}dl.rows dd{border-top:0;padding-top:0}.leghead .meta{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>福岡・大分 10 天自駕｜行車指引</h1>
+  <p class="sub">2026/12/26（六）取車 → 2027/1/2（六）還車｜依 <a href="../claude/itinerary-food.html">claude/itinerary-food.html</a> 的順序，列出每一段開車的地圖方向、高速／快速道路、路標方向、休息站、特殊路況與停車場。1/3、1/4 不開車。</p>
+  <div class="pills">
+    <span class="pill"><span class="m-v">✔</span> 2026/12 網路查證</span>
+    <span class="pill"><span class="m-d">◇</span> 取自原行程文件</span>
+    <span class="pill"><span class="m-e">△</span> 一般資訊／估計，以現場標示與導航為準</span>
+    <span class="pill">🗺 地圖按鈕會開 Google 地圖導航（需網路）</span>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="分頁"></nav>
+  <div id="views"></div>
+  <footer>
+    本頁僅為行前規劃。IC 名稱、休息站順序、停車場收費與營業狀況會變動，實際行車請以導航與現場路標為準；高速費為估算，非官方試算。
+    資料夾說明見 <a href="README.md">README.md</a>。
+  </footer>
+</div>
+
+<script>
+const gm = (o,d,w) => 'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin=' + encodeURIComponent(o) + '&destination=' + encodeURIComponent(d) + (w ? '&waypoints=' + encodeURIComponent(w) : '');
+const gp = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('駐車場 ' + q);
+
+/* 通則 */
+const GENERAL = `
+<div class="box"><h2>日本開車基本規則</h2><ul class="l">
+<li><b>靠左行駛</b>，駕駛座在右側。轉彎：右轉要讓對向直行車；左轉要注意左後方機車與行人。</li>
+<li><b>速限</b>（◇ 一般規定）：一般道多為 40–60 km/h；高速公路 100 km/h；<b>對面通行（暫定 2 車線）區間 70 km/h</b>；都市高速約 50–60 km/h。以路邊圓形紅框標誌為準。</li>
+<li><b>「止まれ」</b>（紅色倒三角標誌＋路面白字）：必須完全停下，左右確認再走。<b>平交道</b>也要先停一次再通過（日豐本線在宇佐、中津一帶很多）。</li>
+<li><b>行人優先</b>：斑馬線有人要停讓。</li>
+<li><b>酒駕零容忍</b>：駕駛當天不要喝酒（含 12/30 晚大分、12/31 跨年、1/2 牡蠣小屋）。</li>
+<li>每開約 2 小時進 SA／PA 休息一次。</li>
+</ul></div>
+<div class="box"><h2>高速公路與收費站</h2><ul class="l">
+<li>高速編號：九州道 <b>E3</b>、大分道 <b>E34</b>、東九州道 <b>E10</b>（路標上的綠底牌或編號圓牌，◇ 一般資訊）。</li>
+<li><b>ETC 卡一定要借</b>：收費站有「ETC」專用車道（藍／紫色標示）與「一般」車道（人工，綠色標示）。進 ETC 車道時速度降到 20 km/h 以下，不要急煞。</li>
+<li>高速路標為<b>綠底白字</b>，SA／PA 預告為<b>藍底</b>，通常會預告「2 km」「1 km」「500 m」。</li>
+<li>福岡都市高速<b>入口短、匝道急、分岔多</b>，請提前換車道並跟著導航。環狀線有「內回り／外回り」，容易走反。</li>
+<li>12/26–1/4 為「高速公路定額通行方案」的除外期間，用不到（◇ 原行程文件）。高速費請當作估計值。</li>
+</ul></div>
+<div class="box"><h2>冬季道路（重點）</h2><ul class="l">
+<li><span class="m-v">✔</span> 大分道日田～湯布院一帶標高高（水分峠約 700 m），冬季是九州最易結冰、起霧、降雪的路段，常出現「冬用タイヤ規制」「チェーン規制」，嚴重時封閉。</li>
+<li>租車務必選<b>スタッドレス（雪胎）</b>；規制時沒有雪胎或雪鍊不能上高速。</li>
+<li><b>橋面、隧道出口、背陰處</b>最先結冰（黑冰），保持車距、慢踩煞車、不要急轉。</li>
+<li>出發前查：NEXCO 西日本 iHighway、JARTIC 道路交通情報、Google 地圖即時路況；高速上的電光告示板也會顯示規制。</li>
+<li>日落約 17:10–17:20，山路（由布院、城島高原、明礬、糸島海岸）盡量在天黑前走完。</li>
+</ul></div>
+<div class="box"><h2>特殊路標對照</h2>
+<div class="tw"><table><thead><tr><th>路標／標示</th><th>意思</th><th>怎麼做</th></tr></thead><tbody>
+<tr><td>紅色倒三角「止まれ」</td><td>停止</td><td>完全停下 3 秒再通行</td></tr>
+<tr><td>藍底白箭頭「一方通行」</td><td>單行道</td><td>市區（大分、別府、博多）很多，別逆向進入</td></tr>
+<tr><td>紅底白橫槓</td><td>禁止進入</td><td>不可進入</td></tr>
+<tr><td>黃色實線中央線／「対面通行」</td><td>禁止越線超車</td><td>對面通行高速嚴禁超車，限速 70</td></tr>
+<tr><td>藍底白字「バス専用」</td><td>公車專用車道（有時段）</td><td>福岡市區常見，勿駛入；時段看下方小牌</td></tr>
+<tr><td>褐色底路標</td><td>觀光地指示</td><td>如「地獄」「アフリカンサファリ」「宇佐神宮」可跟著走</td></tr>
+<tr><td>電光「冬用タイヤ規制／チェーン規制」</td><td>冬季規制</td><td>無雪胎／雪鍊不可上，請改走一般道或等待</td></tr>
+<tr><td>黃色菱形「スリップ注意」「凍結注意」</td><td>路面易滑</td><td>減速，避免急煞</td></tr>
+<tr><td>藍底「P」</td><td>停車場</td><td>留意是否收費與營業時間</td></tr>
+<tr><td>「満」／「空」</td><td>停車場滿／有位</td><td>滿車請直接換下一處，不要在路邊等</td></tr>
+</tbody></table></div></div>
+<div class="box"><h2>加油與緊急狀況</h2><ul class="l">
+<li><b>汽油種類</b>：「レギュラー」（紅色）＝一般汽油，租車多數用這個；「ハイオク」（黃色）＝高級；「軽油」（綠色）＝柴油，<b>加錯會壞引擎</b>，請先確認油箱蓋貼紙。</li>
+<li>自助式加油站（セルフ）：選「現金」或「信用卡」，再選油種與「満タン」。</li>
+<li>還車前要<b>加滿油並留收據</b>（1/2）。元旦（1/1）很多加油站休息或縮短營業，12/31 先加滿。</li>
+<li>警察 <b>110</b>；救護／火警 <b>119</b>；高速公路緊急專線 <b>#9910</b>（NEXCO 道路緊急ダイヤル）。租車公司的事故專線貼在車內，先存在手機。</li>
+<li>高速上故障：開警示燈、車停到路肩、人到護欄外、再打電話；不要站在車旁。</li>
+<li>山區（玖珠、由布院、糸島）夜間有野生動物（鹿、山豬）穿越的可能。</li>
+</ul></div>
+<div class="box"><h2>每日開車概覽</h2><div class="tw"><table><thead><tr><th>日期</th><th>主要路段</th><th>時間（估）</th><th>高速／快速道路</th><th>最大風險</th></tr></thead><tbody>
+<tr><td>12/26</td><td>福岡機場 → 日田</td><td>約 1.5 小時</td><td>福岡都市高速 → 九州道 → 大分道</td><td>年末返鄉車潮、取車後第一次開</td></tr>
+<tr><td>12/27</td><td>日田 → 由布院</td><td>約 1 小時</td><td>大分道（對面通行）</td><td>冬季結冰、週日由布院塞車</td></tr>
+<tr><td>12/28</td><td>由布院 → Safari → 城島高原 → 別府</td><td>約 1.5 小時（三段）</td><td>多為一般道、山路</td><td>山路結冰、下山天黑</td></tr>
+<tr><td>12/29</td><td>別府市內地獄巡禮</td><td>各段 10–25 分</td><td>一般道、山路</td><td>道路窄、蒸氣、明礬山路</td></tr>
+<tr><td>12/30</td><td>別府 → 大分市</td><td>約 40 分</td><td>東九州道（含別府湾 SA）</td><td>年末市區車多</td></tr>
+<tr><td>12/31</td><td>大分 → 宇佐 → 中津</td><td>約 1.5 小時</td><td>東九州道、國道 10</td><td>對面通行、平交道、跨年店家休</td></tr>
+<tr><td>1/1</td><td>中津 → 糸島</td><td>約 2.5 小時</td><td>東九州道 → 九州道 → 福岡都市高速 → 福岡前原道路</td><td>元旦長途、二見ヶ浦塞車與停車滿</td></tr>
+<tr><td>1/2</td><td>糸島 → 博多（還車）</td><td>約 1 小時</td><td>福岡前原道路 → 福岡都市高速</td><td>還車時間、加油、市區複雜</td></tr>
+<tr><td>1/3、1/4</td><td colspan="4">不開車（地鐵）。1/4 地鐵站在國內線航廈，國際線轉免費接駁巴士。</td></tr>
+</tbody></table></div></div>
+`;
+
+/* 每日資料：legs 欄位 f 起、t 迄、w 途經點(可選)、time 時間、road 道路/高速、sign 路標方向、rest 休息站、haz 特殊路況、park 停車場、pq 停車場搜尋地點 */
+const DAYS = [
+{ d:"12/26", wk:"六", title:"福岡機場 → 日田", stay:"日田・みくまホテル", total:"約 1.5 小時（約 80 km 估）", toll:"△ 高速費約 2,500–3,500 円（ETC 估）",
+  risk:"取車後第一次開日本車，先在營業所停車場熟悉右駕、方向燈（右側桿）與雨刷位置；年末週六九州道往南車流大。",
+  legs:[
+  {f:"福岡空港",t:"想夫恋 総本店 日田",time:"約 1 小時 15 分–1 小時 30 分",
+   road:["福岡空港周邊","福岡都市高速（空港線 → 環状線 → 2 號太宰府線，往南）","太宰府 IC","E3 九州道 南下","鳥栖 JCT","E34 大分道 東行","日田 IC","國道 212 號 → 日田市區"],
+   sign:"都市高速：「太宰府・九州道」；九州道：「久留米・熊本方面」；鳥栖 JCT：「大分道 日田・大分方面」；出口：「日田」。",
+   rest:"<span class='m-v'>✔</span> 九州道：<b>基山 PA</b>（九州最大級，超商、美食街，鳥栖 JCT 前）；大分道：<b>井上 PA</b>、<b>大刀洗 PA</b>、<b>山田 SA</b>（餐廳、加油站，大站）、<b>荻尾 PA</b>（日田 IC 前約 2.6 km，只有廁所）。",
+   haz:"都市高速入口短、太宰府 IC 前後分流多；週六年末返鄉車潮可能在筑紫野～鳥栖段塞車；大分道日田前冬季氣溫明顯下降。晚於 15:00 才出發，午餐炒麵改成晚餐。",
+   park:"想夫恋總本店附近有停車場但台數有限（<span class='m-e'>△</span> 到店前以導航與店家為準）；豆田町周邊多為收費停車場，搜尋「豆田町 駐車場」，停好後步行逛街。",pq:"想夫恋 総本店 日田"},
+  {f:"想夫恋 総本店 日田",t:"みくまホテル 日田",time:"約 5–7 分",
+   road:["國道 212 號、三隈川畔道路（一般道）"],sign:"「日田」「三隈川」；沿河岸看飯店招牌。",
+   rest:"—",haz:"市區道路窄，車、行人、自行車多；傍晚光線暗。",
+   park:"<span class='m-e'>△</span> 飯店附設停車場（入住時確認位置與是否免費）。",pq:"みくまホテル 日田"},
+  {f:"みくまホテル 日田",t:"サッポロビール九州日田工場",time:"約 10–15 分（估）",
+   road:["國道 212 號、縣道（日田市高瀬方向，一般道）"],sign:"臨時看板「日田イルミナージュ」「サッポロビール九州日田工場」。",
+   rest:"—",haz:"夜間市郊道路暗；散場（21:30 後）出口車多會排隊；駕駛不喝酒；氣溫約 0–3°C。",
+   park:"<span class='m-v'>✔</span> 會場有停車場；<span class='m-e'>△</span> 收費與否、位置以現場指示牌為準。",pq:"サッポロビール九州日田工場"}
+  ]},
+{ d:"12/27", wk:"日", title:"日田 → 由布院", stay:"由布院・ゆけむり山荘", total:"約 1 小時（約 50 km 估）", toll:"△ 高速費約 1,000–1,400 円（ETC 估）",
+  risk:"全程最需要看冬季規制的一天：先查 iHighway，沒有雪胎就不要上高速。週日由布院市區塞車，越早進城越好。",
+  legs:[
+  {f:"みくまホテル 日田",t:"由布院駅",time:"約 1 小時（加找停車場）",
+   road:["日田 IC","E34 大分道 東行（對面通行區間多）","天瀬高塚 IC → 玖珠 IC → 九重 IC","湯布院 IC 出口","縣道 216 號 → 由布院駅前"],
+   sign:"國道 212 → 「大分自動車道 大分・別府方面」；出口：「湯布院」；出收費站後跟「由布院駅」「湯の坪街道」。",
+   rest:"<span class='m-v'>✔</span> <b>玖珠 SA</b>（超商、美食街、24 小時賣店）、<b>水分 PA</b>（廁所、販賣機）；湯布院 IC 之後的 <b>由布岳 PA</b>（廁所、販賣機，往別府方向）。",
+   haz:"<span class='m-v'>✔</span> 水分峠附近冬季結冰、起霧、降雪；對面通行區間限速 70、嚴禁超車；長下坡用低速檔（Engine brake），不要一路踩煞車。出收費站後 10:00 起進市區塞車。",
+   park:"<span class='m-v'>✔</span> <b>JR 由布院駅駐車場</b>（約 140 台）；駅前時租停車場平日約 30–40 分 200 円、週末最大約 700–1,200 円。<b>湯の坪街道／金鱗湖周邊</b>週末最大約 900–1,300 円；離街道 3–5 分步行的停車場週末最大約 500 円，較划算也較不塞。<br>建議 <b>10:00 前</b>到；也可事前用特P／akippa 預約。",pq:"由布院駅"},
+  {f:"由布院駅",t:"ゆけむり山荘 湯布院",time:"約 5–10 分（約 2 km）",
+   road:["町道、縣道（一般道，山路）"],sign:"小型招牌「ゆけむり山荘」，路口標示小，提前看導航。",
+   rest:"—",haz:"傍晚山路易結冰、坡道多；入口窄，進出放慢。16:00 前不能入住，Milch 停留到 15:30 再出發。",
+   park:"<span class='m-e'>△</span> 山莊附設停車場。",pq:"ゆけむり山荘 湯布院"}
+  ]},
+{ d:"12/28", wk:"一", title:"由布院 → Safari → 城島高原 → 別府", stay:"別府・ホテル塒", total:"約 1.5 小時（三段，約 80–100 km 估）", toll:"以一般道為主（導航若走高速則另計）",
+  risk:"三段都是山路。導航預設路線可能走高速或不同山路，出發前用 Google 地圖比對「最短時間」與「避開收費」，並確認路段沒有封閉。",
+  legs:[
+  {f:"ゆけむり山荘 湯布院",t:"アフリカンサファリ 宇佐",time:"約 40–50 分（◇）",
+   road:["縣道、國道（一般道、山路，路線以導航為準）"],
+   sign:"褐色觀光路標「九州自然動物公園 アフリカンサファリ」；宇佐市安心院町方向。",
+   rest:"沿途無高速 SA／PA；出發前先上廁所、加油。",
+   haz:"清晨山路結冰機率最高；山中手機訊號可能不穩，先下載離線地圖。<span class='m-v'>✔</span> 園區受付 8:50–15:30，早點到。",
+   park:"<span class='m-e'>△</span> 園區有大型停車場；收費與位置以官網與現場指示為準。自駕是否能直接進 Safari 區請先查官網（可能需搭叢林巴士，另 1,500 円）。",pq:"九州自然動物公園 アフリカンサファリ"},
+  {f:"アフリカンサファリ 宇佐",t:"城島高原パーク",time:"約 35–40 分（◇）",
+   road:["縣道、山路（一般道，往別府方向）"],sign:"「城島高原」「別府」；進入園區後跟停車場指示。",
+   rest:"沿途無 SA／PA；園區內有餐飲與廁所。",
+   haz:"午後氣溫下降，山路結冰、起霧；道路彎多，對向會有大型車。",
+   park:"<span class='m-e'>△</span> 園區停車場（收費與否以官網為準）。",pq:"城島高原パーク"},
+  {f:"城島高原パーク",t:"ホテル塒 別府",time:"約 15–20 分（◇）",
+   road:["下山縣道 → 別府 IC 附近（火売）"],sign:"「別府」「別府 IC」。",
+   rest:"—",haz:"下山長下坡，用低速檔；日落約 17:10，16:30 前出發；20:30 前要完成入住。",
+   park:"<span class='m-d'>◇</span> 飯店停車場免費。",pq:"ホテル塒 別府"},
+  {f:"ホテル塒 別府",t:"東洋軒 別府",time:"約 15 分（◇）",
+   road:["別府市區道路（國道 10 號、縣道，一般道）"],sign:"「石垣」「別府市」；地址：別府市石垣東 7-8-22（◇ 地圖資料）。",
+   rest:"—",haz:"市區單行道多；晚餐時段用餐車流與行人多。",
+   park:"<span class='m-e'>△</span> 店附近停車位有限，先確認店家附設台數，或找周邊投幣停車場。",pq:"東洋軒 別府"}
+  ]},
+{ d:"12/29", wk:"二", title:"別府・地獄巡禮", stay:"別府・ホテル塒", total:"各段約 10–25 分，市內短程", toll:"無（一般道）",
+  risk:"鐵輪、柴石、明礬都是山坡窄路；蒸氣讓前方視線變差；明礬一帶冬季有結冰可能。",
+  legs:[
+  {f:"ホテル塒 別府",t:"海地獄 別府",time:"約 15 分（估）",
+   road:["別府 IC 周邊道路 → 別府市區 → 鐵輪方向（一般道）"],sign:"褐色路標「地獄めぐり」「海地獄」「鉄輪」。",
+   rest:"—",haz:"市區道路窄；溫泉蒸氣常從路旁冒出，視線差。",
+   park:"<span class='m-e'>△</span> 海地獄附設停車場（多為免費，以現場指示為準）；鐵輪各地獄步行可串聯，停一次車即可。",pq:"海地獄 別府"},
+  {f:"海地獄 別府",t:"地獄蒸し工房 鉄輪",time:"約 3–5 分車程或步行 10 分",
+   road:["鐵輪區域內小路（一般道）"],sign:"「鉄輪」「地獄蒸し」。",
+   rest:"—",haz:"鐵輪巷道窄、單行道與行人多；午餐尖峰車位少，建議 11:30 先到。",
+   park:"<span class='m-e'>△</span> 工房附近有停車場；若滿車，改停海地獄／灶地獄停車場步行過去。",pq:"地獄蒸し工房 鉄輪"},
+  {f:"地獄蒸し工房 鉄輪",t:"血の池地獄",time:"約 10 分（估）",
+   road:["縣道（鐵輪 → 柴石，一般道，往北）"],sign:"「血の池地獄」「龍巻地獄」。",
+   rest:"—",haz:"坡道與彎道多；冬季日陰處可能結冰。",
+   park:"<span class='m-e'>△</span> 血池地獄、龍捲地獄相鄰，停一次車步行約 2 分；停車場多為免費。",pq:"血の池地獄"},
+  {f:"血の池地獄",t:"岡本屋売店 明礬",time:"約 10 分（估）",
+   road:["縣道（柴石 → 明礬，山路）"],sign:"「明礬温泉」「岡本屋」。",
+   rest:"—",haz:"山路彎多、冬季容易結冰；岡本屋年末營業要先確認，營業才上去。",
+   park:"<span class='m-e'>△</span> 岡本屋売店前有停車位。",pq:"岡本屋売店 明礬"},
+  {f:"岡本屋売店 明礬",t:"ホテル塒 別府",time:"約 20–25 分（估）",
+   road:["縣道下山 → 別府 IC 附近"],sign:"「別府」「別府 IC」。",
+   rest:"—",haz:"傍晚下山，日落約 17:10 前出發；注意結冰。",
+   park:"<span class='m-d'>◇</span> 飯店停車場免費。",pq:"ホテル塒 別府"}
+  ]},
+{ d:"12/30", wk:"三", title:"別府 → 大分市", stay:"大分市・レンブラントホテル大分", total:"約 30–40 分（◇）", toll:"△ 高速費約 400–700 円（ETC 估）",
+  risk:"年末市區車多；到飯店寄行李後就不再開車，OPAM、府內城、こつこつ庵全程步行。",
+  legs:[
+  {f:"ホテル塒 別府",t:"レンブラントホテル大分",time:"約 30–40 分（◇）",
+   road:["別府 IC","E10 東九州道 南下（往大分）","別府湾 SA（可休息）","大分 IC 一帶下（以導航為準）","一般道 → 大分市田室町"],
+   sign:"「東九州自動車道 大分・宮崎方面」；出口：「大分」。",
+   rest:"<span class='m-v'>✔</span> <b>別府湾 SA</b>：上下線以步道相連，兩邊停車場都能用全部店家，視野看得到別府灣（時間足夠才值得停）；<b>大分松岡 PA</b>（廁所、販賣機，更南邊）。",
+   haz:"12/30 市區購物與年末車流；大分市區單行道多，進市區後跟導航走，不要臨時變換車道。",
+   park:"<span class='m-d'>◇</span> 飯店停車場免費。停好後步行；此後大分市內都不開車。",pq:"レンブラントホテル大分"}
+  ]},
+{ d:"12/31", wk:"四", title:"大分 → 宇佐 → 中津", stay:"中津・スーパーホテル中津駅前", total:"約 1.5 小時（約 110 km 估）", toll:"△ 高速費約 1,500–2,000 円（ETC 估）",
+  risk:"跨年日：道路與店家都會提早收；平交道多；高速對面通行區間要守速限，不要超車。出發前加滿油，1/1 加油站可能休息。",
+  legs:[
+  {f:"レンブラントホテル大分",t:"宇佐神宮",time:"約 1 小時（◇）＋ 宇佐 IC 到神宮約 10 分",
+   road:["大分市區 → 大分 IC","E10 東九州道 北上（往別府・中津）","別府湾 SA（可休息）","日出 JCT 一帶（以導航為準）","宇佐 IC 出口","縣道／國道 → 宇佐神宮"],
+   sign:"「東九州自動車道 別府・中津方面」；出口：「宇佐」；接近時跟褐色路標「宇佐神宮」。",
+   rest:"<span class='m-v'>✔</span> <b>別府湾 SA</b>（出發後約 20 分，最適合第一次休息）。宇佐 IC 前沒有大型 SA，先上廁所。",
+   haz:"東九州道此段有暫定 2 車線／對面通行區間，限速 70、嚴禁超車；跨年日白天交通量大但仍可行。",
+   park:"<span class='m-e'>△</span> 宇佐神宮參道附近有停車場（多為免費、台數多）；12/31 傍晚起初詣交通管制、停車收費或封閉，白天先來較穩。",pq:"宇佐神宮"},
+  {f:"宇佐神宮",t:"中津からあげ もり山",time:"約 30–40 分",
+   road:["國道 10 號 北行（往中津），或宇佐 IC → E10 東九州道 → 中津 IC"],sign:"國道 10 號：「中津・行橋方面」。",
+   rest:"沿途無 SA；可在中津市區超商休息。",
+   haz:"<b>日豐本線平交道多</b>，一定先停再過；もり山有兩家店容易混淆，到店前在 Google 地圖確認店名與營業時間。",
+   park:"<span class='m-e'>△</span> 店前停車位少，滿位時停附近投幣停車場步行。",pq:"中津からあげ もり山"},
+  {f:"中津からあげ もり山",t:"中津城",time:"約 5 分",
+   road:["中津市區（一般道）"],sign:"「中津城」。",rest:"—",haz:"城下町道路窄、單行道多。",
+   park:"<span class='m-e'>△</span> 城周邊有停車場（收費與否以現場為準）。",pq:"中津城"},
+  {f:"中津城",t:"スーパーホテル 中津駅前",time:"約 5 分",
+   road:["中津市區 → 中津站南口"],sign:"「中津駅」。",rest:"先去超市買 1/1 的食物與年越蕎麥麵。",
+   haz:"12/31 傍晚超市結帳人潮多；明天（1/1）長途開車，今晚勿飲酒。",
+   park:"<span class='m-d'>◇</span> 飯店停車場免費，先到先停，建議 16:00 前入住。",pq:"スーパーホテル 中津駅前"}
+  ]},
+{ d:"1/1", wk:"五", title:"中津 → 糸島", stay:"糸島・グローカルホテル（Go! Fukuoka）", total:"約 2 小時 15 分–2.5 小時（約 190 km 估）", toll:"△ 高速費約 3,000–5,000 円（ETC 估，含福岡前原道路 370 円）",
+  risk:"元旦長途：加油站、SA 餐廳可能縮短營業；二見ヶ浦停車場只有約 47 台，初詣期間容易滿；海岸道路塞車。出發前加滿油並備好食物。",
+  legs:[
+  {f:"スーパーホテル 中津駅前",t:"二見ヶ浦 糸島",time:"約 2 小時 15 分（◇）",
+   road:["中津 IC","E10 東九州道 北上","北九州 JCT","E3 九州道 西行（往福岡）","福岡 IC（接福岡都市高速）","福岡都市高速（環狀線轉往西側）","拾六町 IC","西九州道（福岡前原道路，收費 370 円 ✔）","前原 IC 下 → 縣道 54 號（海岸線）→ 二見ヶ浦"],
+   sign:"E10：「北九州・福岡方面」；北九州 JCT：「九州道 福岡・熊本方面」；都市高速：「西九州道・前原」；出口：「前原」「糸島」。",
+   rest:"<span class='m-v'>✔</span> <b>上毛 PA</b>（福岡縣側，近中津，廁所、販賣機、EV 充電）；<span class='m-e'>△</span> 九州道 <b>福智山 PA</b>、<b>古賀 SA</b>（進福岡市前最後的大型 SA，餐廳與超商）。元旦部分餐廳休息，先備飲食。",
+   haz:"福岡市區進入都市高速的匝道短、分岔多，環狀線內回／外回容易走錯，提早換車道、聽導航；福岡前原道路為收費快速道路；元旦下午二見ヶ浦周邊進出車輛多。",
+   park:"<span class='m-v'>✔</span> <b>糸島市二見ヶ浦駐車場</b>（夫婦岩旁）：約 47 台，24 小時，1 小時 300 円，入庫 10 分內免費；元旦與日落時段很可能滿位。<br>備案：<span class='m-e'>△</span> 糸島海鮮堂、糸島茶房等店的客用停車場（僅限用餐）；櫻井神社周邊停車場（初詣擁擠）。",pq:"二見ヶ浦 糸島"},
+  {f:"二見ヶ浦 糸島",t:"グローカルホテル糸島",time:"約 20–25 分（◇）",
+   road:["縣道 54 號（海岸線）→ 國道 202 號或縣道 → 糸島市泊"],sign:"「糸島」「泊」；飯店位置偏內陸。",
+   rest:"—",haz:"海岸線與山路夜間很暗，無路燈段多；日落約 17:20 後再開車請放慢；元旦晚上沿途幾乎沒有店，先備好食物。",
+   park:"<span class='m-e'>△</span> 飯店附設停車場。",pq:"グローカルホテル糸島"}
+  ]},
+{ d:"1/2", wk:"六", title:"糸島 → 博多（還車）", stay:"博多・ネストホテル博多駅前", total:"糸島 → 岐志約 20 分；岐志 → 博多約 40–50 分（◇）", toll:"△ 高速費約 1,000–1,500 円（ETC 估，福岡前原道路 370 円 ✔）",
+  risk:"還車前要加滿油並留收據；1/2 租車營業所可能縮短營業，先查還車時間與地點（還車門市目前未定）；博多市區道路複雜。",
+  legs:[
+  {f:"グローカルホテル糸島",t:"糸島牡蠣小屋 志摩岐志",time:"約 20 分（◇）",
+   road:["縣道 54 號／縣道（糸島 → 志摩岐志，一般道）"],sign:"「志摩」「岐志」「牡蠣小屋」；岐志漁港周邊有多家小屋。",
+   rest:"—",haz:"小屋區道路窄、車輛進出多；現金為主；駕駛不可喝酒。",
+   park:"<span class='m-e'>△</span> 各小屋附設停車場（多為免費，以現場為準）。",pq:"糸島 牡蠣小屋 岐志"},
+  {f:"糸島牡蠣小屋 志摩岐志",t:"福岡 博多駅",time:"約 40–50 分（◇），含加油與還車手續",
+   road:["縣道 → 前原 IC","西九州道（福岡前原道路，往福岡）","拾六町 IC","福岡都市高速（往博多・天神）","博多駅前方向出口 → 租車營業所"],
+   sign:"「福岡前原道路・福岡方面」；都市高速：「博多駅」「天神」；出口跟導航。",
+   rest:"<span class='m-e'>△</span> 此段沒有大型 SA；進入福岡市區前先在糸島或前原一帶加油。",
+   haz:"都市高速出口與市區道路複雜；福岡市區有<b>公車專用車道</b>；博多站周邊單行道多；還車前加滿油、拍車況、留收據。還車地點未定，請先把正確營業所加入導航。",
+   park:"<span class='m-e'>△</span> 租車營業所還車後就不需要停車；飯店（ネストホテル博多駅前）無需開車入住。",pq:"博多駅"}
+  ]},
+{ d:"1/3", wk:"日", title:"福岡最後一天（不開車）", stay:"博多・ネストホテル博多駅前", total:"不開車", toll:"—",
+  risk:"今天全程地鐵步行。若尚未還車，務必在 1/2 完成還車。", legs:[]},
+{ d:"1/4", wk:"一", title:"回程（不開車）", stay:"—", total:"不開車", toll:"—",
+  risk:"博多站 → 福岡空港站約 5 分，地鐵站在國內線航廈，國際線要再轉免費接駁巴士約 10–15 分；早班機需提前出發。", legs:[]}
+];
+
+const tabs = document.getElementById('tabs');
+const views = document.getElementById('views');
+function addTab(label, sub, html, id){
+  const b = document.createElement('button');
+  b.className = 'tab'; b.dataset.view = id;
+  b.innerHTML = label + (sub ? '<small>' + sub + '</small>' : '');
+  tabs.appendChild(b);
+  const v = document.createElement('section');
+  v.className = 'view'; v.id = id; v.innerHTML = html;
+  views.appendChild(v);
+}
+addTab('通則','規則・路標','<h2>通則與路標</h2>'+GENERAL,'v-gen');
+DAYS.forEach((D,i)=>{
+  let h = '<div class="day"><p class="eyebrow">Day ' + (i+1) + '｜' + D.d + '（' + D.wk + '）｜住 ' + D.stay + '</p><h2>' + D.title + '</h2>' +
+    '<div class="facts"><span>行車時間：<b>' + D.total + '</b></span><span>' + D.toll + '</span></div>' +
+    '<div class="risk"><b>今日開車重點：</b>' + D.risk + '</div>';
+  D.legs.forEach((L,j)=>{
+    h += '<div class="leg"><div class="leghead"><span class="no">' + (j+1) + '</span><h3>' + L.f + ' <span class="arr">→</span> ' + L.t + '</h3><span class="meta">' + L.time + '</span></div>' +
+      '<div class="btns"><a class="btn" target="_blank" rel="noopener" href="' + gm(L.f,L.t,L.w) + '">🗺 開 Google 地圖導航</a>' +
+      '<a class="btn p" target="_blank" rel="noopener" href="' + gp(L.pq) + '">🅿 搜尋周邊停車場</a></div>' +
+      '<dl class="rows">' +
+      '<dt class="road">道路／高速</dt><dd><div class="chips">' + L.road.map((r,k)=>'<span class="chip">'+r+'</span>').join('<span class="arr">→</span>') + '</div></dd>' +
+      '<dt class="sign">路標方向</dt><dd>' + L.sign + '</dd>' +
+      '<dt class="rest">休息站</dt><dd>' + L.rest + '</dd>' +
+      '<dt class="haz">特殊路況</dt><dd class="haz">' + L.haz + '</dd>' +
+      '<dt class="park">停車場</dt><dd>' + L.park + '</dd>' +
+      '</dl></div>';
+  });
+  if(!D.legs.length) h += '<p>今天沒有開車路段。</p>';
+  h += '</div>';
+  addTab(D.d, D.wk, h, 'v-' + i);
+});
+
+function show(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on', t.dataset.view===id));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on', v.id===id));
+  history.replaceState(null,'','#' + id);
+  window.scrollTo({top:tabs.offsetTop - 4});
+}
+tabs.addEventListener('click', e=>{ const b = e.target.closest('.tab'); if(b) show(b.dataset.view); });
+const hid = location.hash.slice(1);
+show(document.getElementById(hid) ? hid : 'v-gen');
+</script>
+</body>
+</html>

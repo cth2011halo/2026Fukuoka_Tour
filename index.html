@@ -1,0 +1,102 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>北九州自駕行程</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: one comparison grid, rows = version, columns = planner (Claude / Codex) */
+:root {
+  --bg: #f3f5f2;
+  --surface: #ffffff;
+  --fg: #1f2d2a;
+  --muted: #5f6d69;
+  --line: #d5ddd8;
+  --accent: #23675c;
+  --accent-soft: #e2efeb;
+  --warn: #9a5a1c;
+  --warn-soft: #f7ecdd;
+  --font-body: "Noto Sans TC", system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+  --font-display: "Noto Serif TC", "Songti TC", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141b19; --surface: #1c2523; --fg: #e3ebe8; --muted: #9aaaa5; --line: #2f3c39;
+    --accent: #7cc4b5; --accent-soft: #223532; --warn: #e2b07a; --warn-soft: #34291c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141b19; --surface: #1c2523; --fg: #e3ebe8; --muted: #9aaaa5; --line: #2f3c39;
+  --accent: #7cc4b5; --accent-soft: #223532; --warn: #e2b07a; --warn-soft: #34291c; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font: 15px/1.7 var(--font-body); }
+.wrap {
+  max-width: 980px; margin: 0 auto;
+  padding-block: 40px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 28px;
+}
+header { display: grid; gap: 6px; }
+.eyebrow { font-size: 12px; letter-spacing: .14em; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 5vw, 40px); line-height: 1.25; margin: 0; text-wrap: balance; }
+.route { color: var(--muted); margin: 0; }
+.route b { color: var(--fg); font-weight: 600; }
+.grid { display: grid; grid-template-columns: 9rem 1fr 1fr; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--surface); }
+.grid > * { padding: 14px 16px; border-top: 1px solid var(--line); min-width: 0; }
+.grid > .h { border-top: 0; font-size: 12px; letter-spacing: .1em; color: var(--muted); background: var(--bg); }
+.ver { display: grid; align-content: start; gap: 2px; }
+.ver strong { font-family: var(--font-display); font-size: 17px; }
+.ver span { font-size: 13px; color: var(--muted); }
+a.cell { display: grid; gap: 4px; text-decoration: none; color: inherit; border-left: 1px solid var(--line); }
+a.cell:hover, a.cell:focus-visible { background: var(--accent-soft); outline: none; }
+a.cell .open { color: var(--accent); font-weight: 600; }
+a.cell .b3 { font-size: 13px; color: var(--muted); }
+.who { display: none; font-size: 12px; color: var(--muted); letter-spacing: .08em; }
+.note { background: var(--warn-soft); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; }
+.note b { color: var(--warn); }
+.note p, .tips p { margin: 0; }
+.tips { display: grid; gap: 6px; color: var(--muted); font-size: 14px; }
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+  .grid > .h { display: none; }
+  .ver { background: var(--bg); }
+  a.cell { border-left: 0; }
+  .who { display: block; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">2026/12/26 – 2027/1/4 · 全程自駕</div>
+    <h1>北九州自駕行程，六個版本</h1>
+    <p class="route"><b>日田</b> → <b>由布院</b> → <b>別府 2 晚</b> → <b>大分市</b> → <b>中津</b> → <b>糸島</b> → <b>博多 2 晚</b>，1/4 早班機回程</p>
+    <p class="route">住宿：みくまホテル・ゆけむり山荘・別府ホテル塒・レンブラントホテル大分・スーパーホテル中津駅前・グローカルホテル糸島・ネストホテル博多駅前</p>
+  </header>
+
+  <section class="grid" aria-label="行程版本對照">
+    <div class="h">版本</div><div class="h">Claude</div><div class="h">Codex</div>
+
+    <div class="ver"><strong>輕鬆版</strong><span>每天 1 個主角＋最多 1 個配角</span></div>
+    <a class="cell" href="claude/itinerary-relaxed.html"><span class="who">CLAUDE</span><span class="open">開啟 →</span><span class="b3">別府第三天：C 大分市</span></a>
+    <a class="cell" href="codex/itinerary-relaxed.html"><span class="who">CODEX</span><span class="open">開啟 →</span><span class="b3">別府第三天：C 大分市</span></a>
+
+    <div class="ver"><strong>充實版</strong><span>每天 1 個主角＋最多 2 個配角</span></div>
+    <a class="cell" href="claude/itinerary-full.html"><span class="who">CLAUDE</span><span class="open">開啟 →</span><span class="b3">別府第三天：B 鶴見岳・十文字原</span></a>
+    <a class="cell" href="codex/itinerary-full.html"><span class="who">CODEX</span><span class="open">開啟 →</span><span class="b3">別府第三天：B 鶴見岳（路況差改 C）</span></a>
+
+    <div class="ver"><strong>美食優先版</strong><span>每天的主角是一餐</span></div>
+    <a class="cell" href="claude/itinerary-food.html"><span class="who">CLAUDE</span><span class="open">開啟 →</span><span class="b3">別府第三天：C 大分市（鄉土料理）</span></a>
+    <a class="cell" href="codex/itinerary-food.html"><span class="who">CODEX</span><span class="open">開啟 →</span><span class="b3">別府第三天：C 大分市；D 改到 12/28</span></a>
+  </section>
+
+  <div class="note">
+    <p><b>內容還沒修正</b></p>
+    <p>六份都已依實際訂房改過（12/30 住大分市），地圖上也標了每晚的飯店。審查找到的店家錯誤還有一部分留在頁面上，例如無限餃子正確店名是「中洲川端店」、もり山兩家店混在一起。</p>
+  </div>
+
+  <div class="tips">
+    <p>每份都有每日地圖，切換日期時地圖跟著換。地圖底圖是行政區示意，沒有街道；點標記可以開 Google 地圖導航。</p>
+    <p>Claude 三份的右欄是收件匣裡相關的原始貼文，點「原文」會開到 IG、Threads 等原貼文。</p>
+  </div>
+</div>
+
+</body></html>
